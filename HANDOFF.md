@@ -2,6 +2,12 @@
 
 Maintain the local-first mechatronics learning workbench and its persisted learner progress.
 
+## 12 December 2026 | Offline build
+
+Updated the build dependencies and scoped the Glob override to Workbox. No application code, lesson content, saved progress or runtime package version changed. Git now checks out text sources with LF line endings so the Prettier check is consistent on Windows.
+
+The clean install, formatting, lint, type check, content and curriculum checks, 12 tests and production build passed. Chrome passed three browser checks. The mobile navigation test only runs on mobile. Check the generated service worker and cache list when updating Workbox.
+
 ## Work at 5 November 2026
 
 Source baseline: [main at 8a907e14](https://github.com/Sajeevanveeriah/Mechatronics-Continuum/commit/8a907e1461065c54485e6accca77c95e1b3330b5). Use the linked revision to distinguish these changes from later work.

@@ -12,6 +12,8 @@ React 19, strict TypeScript, Vite 7, hash routing, validated local content, KaTe
 
 ## Development and testing
 
+Source and configuration files use LF line endings on every platform. Use `npm ci` so that Workbox builds the offline cache with the tested file matcher.
+
 ```sh
 npm ci
 npm run dev
