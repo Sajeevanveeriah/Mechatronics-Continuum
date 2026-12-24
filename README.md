@@ -50,3 +50,7 @@ GitHub Pages serves the built Vite output at `/Mechatronics-Continuum/`; routing
 ## Project handoff
 
 Read the [project handoff](HANDOFF.md) for current work, checks and the next step.
+
+## Dependency maintenance, 24 December 2026
+
+The offline build uses Vite 7.3.8. Browser tests use jsdom 28.1.0 with parse5 8.1.1. The lockfile also updates semver to 6.3.2. Existing learner progress is unaffected.

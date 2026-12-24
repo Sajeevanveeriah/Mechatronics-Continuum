@@ -2,6 +2,10 @@
 
 Maintain the local-first mechatronics learning workbench and its persisted learner progress.
 
+## 24 December 2026 | Patch the offline build and browser tests
+
+The offline build uses Vite 7.3.8. Browser tests use jsdom 28.1.0 with parse5 8.1.1. The lockfile also updates semver to 6.3.2. Existing learner progress is unaffected. The updated npm lockfiles returned no known vulnerabilities in the 24 December audit.
+
 ## 12 December 2026 | Offline build
 
 Updated the build dependencies and scoped the Glob override to Workbox. No application code, lesson content, saved progress or runtime package version changed. Git now checks out text sources with LF line endings so the Prettier check is consistent on Windows.
