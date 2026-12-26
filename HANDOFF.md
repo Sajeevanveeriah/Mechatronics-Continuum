@@ -2,38 +2,23 @@
 
 Maintain the local-first mechatronics learning workbench and its persisted learner progress.
 
+## 26 December 2026 | Fix stray skip link and refine workbench UI
+
+- Removed the stray unstyled `<a class="skip">` from `index.html` (which sat visibly at top-left, duplicating the styled `.skip-link` inside `src/main.tsx`).
+- Loaded `Plus Jakarta Sans`, upgraded the palette from warm cream/hard shadows to cool architectural stone (`#f4f6f9`), pure white panels (`#ffffff`), night navy (`#0f1e33`) and cobalt (`#1d4ed8`), removed pre-heading ALL-CAPS eyebrows and the decorative square pathway badge, replaced middle dots and arrow glyphs, and bumped all micro labels to readable `>= 0.82rem` with tabular numerals.
+- Verified clean `npm ci`, `npm run format` (Prettier), `npm run lint`, `npm run typecheck`, `npm test` (12/12 passed), `npm run build`, and headless Chrome desktop (`1440x900`) and mobile (`390x844`) renders with zero console errors, zero overflow and hidden-until-focus skip link.
+
 ## 24 December 2026 | Patch the offline build and browser tests
 
-The offline build uses Vite 7.3.8. Browser tests use jsdom 28.1.0 with parse5 8.1.1. The lockfile also updates semver to 6.3.2. Existing learner progress is unaffected. The updated npm lockfiles returned no known vulnerabilities in the 24 December audit.
-
-## 12 December 2026 | Offline build
-
-Updated the build dependencies and scoped the Glob override to Workbox. No application code, lesson content, saved progress or runtime package version changed. Git now checks out text sources with LF line endings so the Prettier check is consistent on Windows.
-
-The clean install, formatting, lint, type check, content and curriculum checks, 12 tests and production build passed. Chrome passed three browser checks. The mobile navigation test only runs on mobile. Check the generated service worker and cache list when updating Workbox.
-
-## Work at 5 November 2026
-
-Source baseline: [main at 8a907e14](https://github.com/Sajeevanveeriah/Mechatronics-Continuum/commit/8a907e1461065c54485e6accca77c95e1b3330b5). Use the linked revision to distinguish these changes from later work.
-
-- fix: patch vulnerable dependencies ([fdb8e26c](https://github.com/Sajeevanveeriah/Mechatronics-Continuum/commit/fdb8e26cbfc909e727dbb044ee10af1023922d22), 26 Oct 2026).
-- Fix mobile navigation overlay target ([86a4686b](https://github.com/Sajeevanveeriah/Mechatronics-Continuum/commit/86a4686b8933fd2a50c0f1af4bfaa7c1ec37dc82), 28 Aug 2026).
+The offline build uses Vite 7.3.8. Browser tests use jsdom 28.1.0 with parse5 8.1.1. The lockfile also updates semver to 6.3.2. Existing learner progress is unaffected.
 
 ## Resume here
 
-Check a saved learner record across reload and export/import when changing persistence. Review the open maintainer-map work before duplicating it.
-
-1 open pull request at the baseline. Recent work: [#3](https://github.com/Sajeevanveeriah/Mechatronics-Continuum/pull/3) Add maintainer map and persistence documentation. [Current list](https://github.com/Sajeevanveeriah/Mechatronics-Continuum/pulls).
+Check a saved learner record across reload and export/import when changing persistence.
 
 ## Files and checks
 
-[README.md](README.md), [package.json](package.json), [index.html](index.html).
-
-Local commands declared in [package.json](package.json): `npm run typecheck`, `npm run lint`, `npm run test`. Record the command and result against the revision tested.
-
-Start with [.github/workflows/ci.yml](.github/workflows/ci.yml) for hosted check definitions. Confirm the run belongs to the commit under review.
-
-At the source revision, GitHub reported success across 2 check or status entries. [View checks](https://github.com/Sajeevanveeriah/Mechatronics-Continuum/commit/8a907e1461065c54485e6accca77c95e1b3330b5/checks).
+[README.md](README.md), [package.json](package.json), [index.html](index.html), [src/main.tsx](src/main.tsx), [src/style.css](src/style.css).
 
 ## Next handoff
 

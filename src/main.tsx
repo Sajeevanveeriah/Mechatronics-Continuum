@@ -237,15 +237,15 @@ function Today({
     <div className="page page-wide">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">Your engineering workbench</p>
           <h1>Good to see you, {progress.name || "Saj"}.</h1>
-          <p>Build reliable recall one checked lesson at a time.</p>
+          <p>
+            Foundation pathway - build reliable recall one checked lesson at a
+            time.
+          </p>
         </div>
-        <span className="date-chip">Foundation pathway</span>
       </div>
       <section className="hero-panel">
         <div>
-          <p className="eyebrow">Continue learning</p>
           <h2>{next.title}</h2>
           <p>{next.summary}</p>
           <div className="hero-meta">
@@ -266,14 +266,13 @@ function Today({
           }
         >
           <strong>{percentage}%</strong>
-          <span>foundation</span>
+          <span>Foundation</span>
         </div>
       </section>
       <div className="dashboard-grid">
         <section className="panel">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">Learning path</p>
               <h2>Your next lessons</h2>
             </div>
             <a href="#/pathway">View pathway</a>
@@ -286,11 +285,11 @@ function Today({
               )
               .map((item, index) => (
                 <li key={item.id}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{index + 1}</span>
                   <div>
                     <a href={`#/lesson/${item.id}`}>{item.title}</a>
                     <small>
-                      {item.duration} min · {item.domain}
+                      {item.duration} min - {item.domain}
                     </small>
                   </div>
                 </li>
@@ -298,7 +297,6 @@ function Today({
           </ol>
         </section>
         <aside className="panel stats">
-          <p className="eyebrow">This pathway</p>
           <h2>{completed} lessons complete</h2>
           <progress max={lessons.length} value={completed}>
             {percentage}%
@@ -328,7 +326,6 @@ function Pathway({ progress }: { progress: Progress }) {
     <div className="page page-wide">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">Foundation pathway</p>
           <h1>Build the base. Then integrate.</h1>
           <p>
             Twelve authored lessons move from units and algebra to circuit
@@ -350,12 +347,11 @@ function Pathway({ progress }: { progress: Progress }) {
               </span>
               <div>
                 <small>
-                  {item.domain} · {item.duration} min
+                  {item.domain} - {item.duration} min
                 </small>
                 <h2>{item.title}</h2>
                 <p>{item.summary}</p>
               </div>
-              <span className="arrow">→</span>
             </a>
           );
         })}
@@ -399,7 +395,6 @@ function LessonPage({
             Lesson {index + 1} of {lessons.length}
           </span>
         </div>
-        <p className="eyebrow">{lesson.domain}</p>
         <h1>{lesson.title}</h1>
         <p className="lead">{lesson.summary}</p>
         <div
@@ -422,13 +417,13 @@ function LessonPage({
           </ul>
         </section>
         <section id="concept">
-          <p className="section-number">01 · Core model</p>
+          <p className="section-number">Core model</p>
           <h2>Understand the relationship</h2>
           <p>{lesson.concept}</p>
           <div className="equation">{lesson.equation}</div>
         </section>
         <section id="example">
-          <p className="section-number">02 · Worked example</p>
+          <p className="section-number">Worked example</p>
           <h2>Follow a checked method</h2>
           <div className="callout">
             <strong>Method and unit check</strong>
@@ -437,7 +432,7 @@ function LessonPage({
         </section>
         {lesson.id === "ohms-law" && <OhmsLab />}
         <section id="practice">
-          <p className="section-number">03 · Deliberate practice</p>
+          <p className="section-number">Deliberate practice</p>
           <h2>Apply it yourself</h2>
           <div className="practice-box">
             <p>{lesson.practice}</p>
@@ -449,7 +444,7 @@ function LessonPage({
           </div>
         </section>
         <section id="check" className="knowledge-check">
-          <p className="section-number">04 · Knowledge check</p>
+          <p className="section-number">Knowledge check</p>
           <h2>Check your understanding</h2>
           <p>{lesson.check.prompt}</p>
           <div className="answers">
@@ -492,7 +487,7 @@ function LessonPage({
           )}
         </section>
         <section id="interview">
-          <p className="section-number">05 · Interview recall</p>
+          <p className="section-number">Interview recall</p>
           <h2>Explain it aloud</h2>
           <blockquote>{lesson.interview}</blockquote>
           <p>
@@ -503,7 +498,7 @@ function LessonPage({
       </article>
       <aside className="lesson-rail" aria-label="Lesson outline">
         <div>
-          <p className="eyebrow">
+          <p className="section-number">
             Lesson {index + 1} of {lessons.length}
           </p>
           <strong>{lesson.duration} min</strong>
@@ -523,7 +518,7 @@ function LessonPage({
           </p>
         ))}
         <hr />
-        <a href="#/notes">Open lesson notes →</a>
+        <a href="#/notes">Open lesson notes</a>
       </aside>
       <nav className="lesson-footer" aria-label="Lesson navigation">
         {previous ? (
@@ -630,7 +625,6 @@ function Practice({ progress }: { progress: Progress }) {
   );
   return (
     <div className="page">
-      <p className="eyebrow">Retrieval practice</p>
       <h1>Recall and problems</h1>
       <p className="lead">
         Practice without notes first. Repair the exact gap after attempting an
@@ -662,7 +656,6 @@ function ProgressPage({ progress }: { progress: Progress }) {
   );
   return (
     <div className="page">
-      <p className="eyebrow">Mastery evidence</p>
       <h1>Your progress</h1>
       <p className="lead">
         {completed.length} of {lessons.length} foundation lessons demonstrated.
@@ -702,7 +695,6 @@ function NotesPage({
   const [id, setId] = useState(lessons[0].id);
   return (
     <div className="page">
-      <p className="eyebrow">Personal knowledge base</p>
       <h1>Lesson notes</h1>
       <label>
         Lesson
@@ -741,7 +733,6 @@ function Settings({
 }) {
   return (
     <div className="page">
-      <p className="eyebrow">Preferences</p>
       <h1>Settings</h1>
       <div className="panel form-stack">
         <label>
